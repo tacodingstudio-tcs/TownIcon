@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "redirects": [
+    { "source": "/", "destination": "/townicon", "permanent": true },
+    { "source": "/index.html", "destination": "/index", "permanent": true },
+    { "source": "/townicon.html", "destination": "/townicon", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/townicon", "destination": "/townicon.html" },
+    { "source": "/index", "destination": "/om-sagar-park.html" }
+  ]
+}

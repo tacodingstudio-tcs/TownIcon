@@ -1,0 +1,1400 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Town Icon — Creating Iconic Landmarks</title>
+    <meta name="description" content="Town Icon delivers premium residential and commercial real-estate projects. Explore Om Sagar Park and more." />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+    <style>
+        /* ============================================================
+        TOWN ICON — Custom Styles
+        Bootstrap 5 + Custom CSS
+        ============================================================ */
+
+        :root {
+            --primary: #123524;
+            --accent: #D4AF37;
+            --bg: #F8F6F1;
+            --card: #FFFFFF;
+            --heading: #1C1C1C;
+            --body: #666666;
+            --border: #E6E2D9;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Poppins', sans-serif;
+            --shadow-soft: 0 4px 20px -4px rgba(18, 53, 36, 0.08);
+            --shadow-lg: 0 10px 40px -8px rgba(18, 53, 36, 0.12);
+            --shadow-xl: 0 20px 50px -12px rgba(18, 53, 36, 0.15);
+            --radius: 1.25rem;
+            --transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--heading);
+            font-weight: 600;
+            margin: 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ---------- UTILITIES ---------- */
+        .container-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .container-main {
+                padding: 0 2rem;
+            }
+        }
+
+        .section-pad {
+            padding: 3.5rem 0;
+        }
+
+        @media (min-width: 992px) {
+            .section-pad {
+                padding: 4rem 0;
+            }
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+
+        /* ---------- BUTTONS ---------- */
+        .btn-accent {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.75rem;
+            border-radius: 999px;
+            background: var(--accent);
+            color: var(--primary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            box-shadow: var(--shadow-soft);
+        }
+
+            .btn-accent:hover {
+                background: #c9a432;
+                transform: translateY(-2px);
+                box-shadow: var(--shadow-lg);
+                color: var(--primary);
+            }
+
+        .btn-outline-white {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.75rem;
+            border-radius: 999px;
+            background: transparent;
+            color: #fff;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: 1.5px solid rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+            .btn-outline-white:hover {
+                background: rgba(255,255,255,0.1);
+                border-color: rgba(255,255,255,0.7);
+                color: #fff;
+            }
+
+        .btn-dark {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.75rem;
+            border-radius: 999px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+            .btn-dark:hover {
+                background: #0e2a1c;
+                transform: translateY(-2px);
+                box-shadow: var(--shadow-lg);
+                color: #fff;
+            }
+
+        /* ---------- HEADER ---------- */
+        #mainHeader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1050;
+            padding: 0.9rem 0;
+            transition: all 0.4s ease;
+        }
+
+            #mainHeader.scrolled {
+                background: rgba(255,255,255,0.9);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                box-shadow: var(--shadow-soft);
+                padding: 0.55rem 0;
+            }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        /* LOGO - always LEFT */
+        /* LOGO - always LEFT */
+        .logo {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            margin-left: auto%; /* ← yeh add / change kiya (pehle -10px right tha) */
+            margin-right: 0;
+            z-index: 10;
+        }
+
+        .logo-img {
+            height: 90px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+            transition: height 0.3s ease, filter 0.3s ease;
+            /* soft gold glow – logo clearly dikhega */
+            /*filter: drop-shadow(0 0 1px rgba(248, 248, 247, 0.7)) drop-shadow(0 0 6px rgba(228, 207, 16, 0.9));*/
+        }
+
+        #mainHeader.scrolled .logo-img {
+            height: 70px;
+            filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.4));
+        }
+
+        /* Desktop Nav - RIGHT */
+        .nav-desktop {
+            display: none;
+            align-items: center;
+            gap: 2rem;
+            margin-left: auto;
+        }
+
+        @media (min-width: 992px) {
+            .nav-desktop {
+                display: flex;
+            }
+        }
+
+        .nav-link {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.9);
+            transition: color 0.3s;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        #mainHeader.scrolled .nav-link {
+            color: var(--heading);
+        }
+
+        .nav-link:hover {
+            color: var(--accent) !important;
+        }
+
+        /* Dropdown */
+        .dropdown-wrap {
+            position: relative;
+        }
+
+        .dropdown-menu-custom {
+            position: absolute;
+            top: calc(100% + 12px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 260px;
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border);
+            padding: 0.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            z-index: 100;
+        }
+
+            .dropdown-wrap:hover .dropdown-menu-custom,
+            .dropdown-menu-custom.show {
+                opacity: 1;
+                visibility: visible;
+            }
+
+        .dropdown-label {
+            display: block;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--body);
+            opacity: 0.6;
+        }
+
+        .dropdown-item-custom {
+            display: block;
+            padding: 0.6rem 0.75rem;
+            font-size: 0.875rem;
+            color: var(--heading);
+            border-radius: 0.6rem;
+            transition: background 0.2s;
+        }
+
+            .dropdown-item-custom:hover {
+                background: var(--bg);
+            }
+
+        .dropdown-divider {
+            border-top: 1px solid var(--border);
+            margin: 0.35rem 0;
+        }
+
+        .header-phone {
+            display: none;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #fff;
+            transition: color 0.3s;
+        }
+
+        #mainHeader.scrolled .header-phone {
+            color: var(--primary);
+        }
+
+        @media (min-width: 992px) {
+            .header-phone {
+                display: flex;
+            }
+        }
+
+        /* Burger - extreme right on mobile */
+        .burger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.4rem;
+            z-index: 10;
+            margin-left: auto;
+        }
+
+        @media (min-width: 992px) {
+            .burger {
+                display: none;
+            }
+        }
+
+        .burger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        #mainHeader.scrolled .burger span {
+            background: var(--heading);
+        }
+
+        .burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: var(--primary);
+            z-index: 1040;
+            padding: 6rem 1.5rem 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.35s ease;
+            overflow-y: auto;
+        }
+
+            .mobile-menu.open {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .mobile-menu a,
+            .mobile-menu button {
+                display: block;
+                width: 100%;
+                text-align: left;
+                padding: 1rem 0;
+                font-size: 1.1rem;
+                font-weight: 500;
+                color: #fff;
+                border: none;
+                background: none;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                cursor: pointer;
+            }
+
+        .mobile-sub {
+            padding-left: 1rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+
+            .mobile-sub.open {
+                max-height: 300px;
+            }
+
+            .mobile-sub a {
+                font-size: 0.95rem;
+                color: rgba(255,255,255,0.7);
+                padding: 0.7rem 0;
+                border: none;
+            }
+
+            .mobile-sub .sub-label {
+                font-size: 0.7rem;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+                color: var(--accent);
+                padding: 0.8rem 0 0.3rem;
+                border: none;
+            }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            overflow: hidden;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1s ease;
+            z-index: 1;
+        }
+
+            .hero-slide.active {
+                opacity: 1;
+                z-index: 2;
+            }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.05);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(100deg, rgba(18,53,36,0.92) 0%, rgba(18,53,36,0.65) 50%, rgba(18,53,36,0.35) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            border: 1px solid rgba(212,175,55,0.4);
+            background: rgba(212,175,55,0.1);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            color: #fff;
+            line-height: 1.12;
+            margin-bottom: 1.25rem;
+            max-width: 640px;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.7;
+            max-width: 480px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        /* Hero dots */
+        .hero-dots {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .hero-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.4);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 0;
+        }
+
+            .hero-dot.active {
+                width: 32px;
+                background: var(--accent);
+            }
+
+        /* ---------- PROMISE ---------- */
+        .promise-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: all var(--transition);
+            height: 100%;
+        }
+
+            .promise-card:hover {
+                transform: translateY(-6px);
+                box-shadow: var(--shadow-xl);
+            }
+
+        .promise-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 1rem;
+            background: rgba(18,53,36,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+            transition: all var(--transition);
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .promise-card:hover .promise-icon {
+            background: var(--primary);
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .promise-card h3 {
+            font-size: 1.2rem;
+            text-align: left;
+            margin-bottom: 0.6rem;
+        }
+
+        .promise-card p {
+            font-size: 0.875rem;
+            line-height: 1.65;
+            text-align: left;
+            margin: 0;
+        }
+
+        /* ---------- PURPOSE ---------- */
+        .purpose-img-wrap {
+            position: relative;
+        }
+
+        .purpose-img {
+            border-radius: 1.5rem;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            box-shadow: var(--shadow-xl);
+        }
+
+            .purpose-img img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.7s ease;
+            }
+
+            .purpose-img:hover img {
+                transform: scale(1.05);
+            }
+
+        .purpose-badge {
+            position: absolute;
+            bottom: -1.5rem;
+            left: -1.5rem;
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-lg);
+            padding: 1.25rem;
+            max-width: 160px;
+        }
+
+            .purpose-badge .num {
+                font-family: var(--font-heading);
+                font-size: 1.75rem;
+                font-weight: 700;
+                color: var(--primary);
+                line-height: 1;
+            }
+
+            .purpose-badge .label {
+                font-size: 0.7rem;
+                color: var(--body);
+                margin-top: 0.25rem;
+            }
+
+        .vision-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .vision-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.75rem;
+            background: rgba(18,53,36,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--primary);
+            font-size: 1.15rem;
+        }
+
+        /* ---------- PRESENCE ---------- */
+        .section-title-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 0.75rem;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1rem;
+        }
+
+        .featured-card {
+            position: relative;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .featured-card-img {
+            /*aspect-ratio: 16/11;*/
+            aspect-ratio: 21/9;
+             overflow: hidden;
+        }
+
+            .featured-card-img img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.7s ease;
+            }
+
+        .featured-card:hover .featured-card-img img {
+            transform: scale(1.08);
+        }
+
+        .featured-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(18,53,36,0.92) 0%, rgba(18,53,36,0.3) 50%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.75rem;
+        }
+
+        .featured-tag {
+            display: inline-block;
+            width: fit-content;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(212,175,55,0.2);
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .featured-card-overlay h3 {
+            color: #fff;
+            font-size: 1.6rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .featured-card-overlay .loc {
+            color: rgba(255,255,255,0.65);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .commercial-card {
+            display: flex;
+            gap: 1rem;
+            background: #fff;
+            border-radius: 1rem;
+            padding: 1rem;
+            box-shadow: var(--shadow-soft);
+            transition: all var(--transition);
+            margin-bottom: 0.85rem;
+        }
+
+            .commercial-card:hover {
+                transform: translateY(-3px);
+                box-shadow: var(--shadow-lg);
+            }
+
+        .commercial-card-img {
+            width: 110px;
+            height: 90px;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+            .commercial-card-img img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.5s;
+            }
+
+        .commercial-card:hover .commercial-card-img img {
+            transform: scale(1.1);
+        }
+
+        .commercial-card h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .commercial-card p {
+            font-size: 0.8rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            background: var(--primary);
+            color: rgba(255,255,255,0.55);
+        }
+
+        .footer-cta {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 2.5rem 0;
+        }
+
+            .footer-cta h2 {
+                color: #fff;
+                font-size: clamp(1.6rem, 3vw, 2.2rem);
+                margin-bottom: 0.6rem;
+            }
+
+        .footer-main {
+            padding: 1.5rem 0;
+            width: auto;
+        }
+
+            /* Footer logo size */
+            .footer-main .logo-img {
+                height: 80px;
+                width: auto;
+                display: block;
+                object-fit: contain;
+                margin-bottom: 0.75rem;
+                /* soft gold glow – logo clearly dikhega */
+                /*filter: drop-shadow(0 0 1px rgba(248, 248, 247, 0.7)) drop-shadow(0 0 6px rgba(141, 129, 21, 0.9));*/
+            }
+
+        .footer-col h5 {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+            .footer-col ul li {
+                margin-bottom: 0.7rem;
+            }
+
+            .footer-col ul a {
+                font-size: 0.875rem;
+                color: rgba(255,255,255,0.5);
+                transition: color 0.2s;
+            }
+
+                .footer-col ul a:hover {
+                    color: var(--accent);
+                }
+
+        .social-links {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 1.25rem;
+        }
+
+            .social-links a {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: rgba(255,255,255,0.1);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: rgba(255,255,255,0.55);
+                font-size: 0.9rem;
+                transition: all 0.3s;
+            }
+
+                .social-links a:hover {
+                    background: var(--accent);
+                    color: var(--primary);
+                }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 1.25rem 0;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.35);
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+
+            .contact-item i {
+                color: var(--accent);
+                margin-top: 0.15rem;
+                flex-shrink: 0;
+            }
+
+        /* ---------- ANIMATIONS ---------- */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+            .fade-up.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        /* ---------- RESPONSIVE TWEAKS ---------- */
+        @media (max-width: 767px) {
+            .purpose-badge {
+                bottom: 1rem;
+                left: 1rem;
+            }
+
+            .section-pad {
+                padding: 3.5rem 0;
+            }
+
+            .hero {
+                min-height: 560px;
+            }
+
+            .logo-img {
+                height: 44px;
+            }
+
+            #mainHeader.scrolled .logo-img {
+                height: 40px;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .commercial-card-img {
+                width: 90px;
+                height: 75px;
+            }
+        }
+    </style>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+</head>
+<body>
+
+    <!-- ===================== HEADER ===================== -->
+    <header id="mainHeader">
+        <div class="container-main header-inner">
+
+            <!-- LOGO - LEFT -->
+            <a href="townicon.html" class="logo">
+                <img src="assets/Twon Icon Logo.png" alt="Town Icon" class="logo-img" />
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="nav-desktop">
+                <div class="dropdown-wrap">
+                    <button class="nav-link">
+                        Our Projects <i class="bi bi-chevron-down" style="font-size:0.75rem;"></i>
+                    </button>
+                    <div class="dropdown-menu-custom">
+                        <span class="dropdown-label">Residential Projects</span>
+                        <a href="index.html" class="dropdown-item-custom">Om Sagar Park</a>
+                        <!--<div class="dropdown-divider"></div>-->
+                        <!--<span class="dropdown-label">Commercial Projects</span>
+                        <a href="#" class="dropdown-item-custom">Upcoming Projects</a>-->
+                    </div>
+                </div>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <!-- Burger (mobile only) -->
+            <button class="burger" id="burgerBtn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button id="mobileProjectsBtn">
+            Our Projects <i class="bi bi-chevron-down"></i>
+        </button>
+        <div class="mobile-sub" id="mobileSub">
+            <div class="sub-label">Residential</div>
+            <a href="index.html">Om Sagar Park</a>
+            <!--<div class="sub-label">Commercial</div>-->
+            <!-- <a href="#presence">Shops</a>
+            <a href="#presence">Offices</a> -->
+            <!--<a href="index.html">Upcoming Projects</a>-->
+        </div>
+        <a href="#contact">Contact</a>
+        <!-- <a href="tel:+917756005500" class="btn-accent mt-4 text-center d-block" style="text-align:center;">
+          <i class="bi bi-telephone"></i> 7756 00 5500
+        </a> -->
+    </div>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="hero">
+        <!-- Slide 1 -->
+        <div class="hero-slide active">
+            <div class="hero-bg" style="background-image:url('assets/FirstBG.jpg');"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="container-main">
+                    <div class="hero-badge">Creating Iconic Landmarks</div>
+                    <h1>Crafting Iconic Landmarks</h1>
+                    <p class="hero-desc">Town Icon delivers premium residential and commercial spaces defined by quality, transparency, and timeless design.</p>
+                    <!-- <div class="hero-btns">
+                      <a href="#presence" class="btn-accent">Explore Projects <i class="bi bi-arrow-right"></i></a>
+                      <a href="#contact" class="btn-outline-white"><i class="bi bi-telephone"></i> Contact Us</a>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide">
+            <div class="hero-bg" style="background-image:url('assets/SecondBG.jpg');"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="container-main">
+                    <div class="hero-badge">Creating Iconic Landmarks</div>
+                    <h1>Where Luxury Meets Location</h1>
+                    <p class="hero-desc">Thoughtfully designed homes and workspaces in the most connected neighbourhoods of the Mumbai Metropolitan Region.</p>
+                    <!-- <div class="hero-btns">
+                      <a href="#presence" class="btn-accent">Explore Projects <i class="bi bi-arrow-right"></i></a>
+                      <a href="#contact" class="btn-outline-white"><i class="bi bi-telephone"></i> Contact Us</a>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="hero-slide">
+            <div class="hero-bg" style="background-image:url('assets/ThirdBG.jpg');"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="container-main">
+                    <div class="hero-badge">Creating Iconic Landmarks</div>
+                    <h1>Building Tomorrow, Today</h1>
+                    <p class="hero-desc">From foundation to finish, every project reflects our commitment to superior construction and customer trust.</p>
+                    <!-- <div class="hero-btns">
+                      <a href="#presence" class="btn-accent">Explore Projects <i class="bi bi-arrow-right"></i></a>
+                      <a href="#contact" class="btn-outline-white"><i class="bi bi-telephone"></i> Contact Us</a>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Dots -->
+        <div class="hero-dots">
+            <button class="hero-dot active" aria-label="Slide 1"></button>
+            <button class="hero-dot" aria-label="Slide 2"></button>
+            <button class="hero-dot" aria-label="Slide 3"></button>
+        </div>
+    </section>
+
+    <!-- ===================== OUR PROMISE ===================== -->
+    <section class="section-pad" id="promise">
+        <div class="container-main">
+            <div class="text-center mb-5 fade-up">
+                <span class="eyebrow">Our Promise</span>
+                <h2 class="display-5 mb-3">Built on Trust. Delivered with Pride.</h2>
+                <p class="mx-auto" style="max-width:540px; color:var(--body);">Four pillars that define every Town Icon project — from the first blueprint to the final handover.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-sm-6 col-lg-3 fade-up">
+                    <div class="promise-card">
+                        <div class="promise-icon"><i class="bi bi-building"></i></div>
+                        <h3>Premium Construction</h3>
+                        <p>Superior materials, skilled craftsmanship, and rigorous quality checks at every stage of development.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3 fade-up">
+                    <div class="promise-card">
+                        <div class="promise-icon"><i class="bi bi-clock"></i></div>
+                        <h3>Timely Delivery</h3>
+                        <p>Disciplined project management ensures we meet every committed possession timeline.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3 fade-up">
+                    <div class="promise-card">
+                        <div class="promise-icon"><i class="bi bi-file-earmark-check"></i></div>
+                        <h3>Transparent Process</h3>
+                        <p>Clear documentation, open communication, and zero hidden costs from booking to handover.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3 fade-up">
+                    <div class="promise-card">
+                        <div class="promise-icon"><i class="bi bi-heart"></i></div>
+                        <h3>Customer First</h3>
+                        <p>Your satisfaction drives every decision — from design choices to post-possession support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== OUR PURPOSE ===================== -->
+    <section class="section-pad bg-white" id="purpose">
+        <div class="container-main">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 fade-up">
+                    <span class="eyebrow">Our Purpose</span>
+                    <h2 class="display-5 mb-3">Creating Spaces That Inspire Living</h2>
+                    <p class="mb-4" style="max-width:480px; line-height:1.75;">
+                        At Town Icon, we believe a home is more than walls and floors. It is where life unfolds. Every project we undertake is guided by a singular purpose — to create environments that elevate everyday living through thoughtful design, enduring quality, and genuine care.
+                    </p>
+
+                    <div class="vision-item">
+                        <div class="vision-icon"><i class="bi bi-eye"></i></div>
+                        <div>
+                            <h4 style="font-size:1.1rem; margin-bottom:0.25rem;">Vision</h4>
+                            <p class="mb-0" style="font-size:0.875rem;">To be the most trusted real-estate brand known for iconic landmarks that redefine urban living.</p>
+                        </div>
+                    </div>
+
+                    <div class="vision-item">
+                        <div class="vision-icon"><i class="bi bi-bullseye"></i></div>
+                        <div>
+                            <h4 style="font-size:1.1rem; margin-bottom:0.25rem;">Mission</h4>
+                            <p class="mb-0" style="font-size:0.875rem;">Deliver premium, RERA-compliant projects with transparency, timely possession, and unmatched customer experience.</p>
+                        </div>
+                    </div>
+
+                    <a href="#presence" class="btn-dark mt-2">Discover Our Projects <i class="bi bi-arrow-right"></i></a>
+                </div>
+
+                <div class="col-lg-6 fade-up">
+                    <div class="purpose-img-wrap">
+                        <div class="purpose-img">
+                            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80" alt="Town Icon Project" />
+                        </div>
+                        <div class="purpose-badge">
+                            <div class="num">15+</div>
+                            <div class="label">Years of Excellence in Real Estate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== OUR PRESENCE ===================== -->
+    <!-- ===================== OUR PRESENCE ===================== -->
+    <section class="section-pad" id="presence">
+        <div class="container-main">
+            <div class="text-center mb-5 fade-up">
+                <span class="eyebrow">Our Presence</span>
+                <h2 class="display-5 mb-3">Projects That Define Us</h2>
+                <p class="mx-auto" style="max-width:540px;">From premium residences to thoughtfully planned commercial spaces — explore the Town Icon portfolio.</p>
+            </div>
+
+            <div class="row g-4 g-lg-5">
+                <!-- Residential - Full Width -->
+                <div class="col-12 fade-up">
+                    <div class="section-title-row">
+                        <div class="section-title-icon"><i class="bi bi-buildings"></i></div>
+                        <h3 style="font-size:1.4rem;">Residential Projects</h3>
+                    </div>
+
+                    <div class="featured-card">
+                        <div class="featured-card-img">
+                            <img src="assets/FirstBG.jpg" alt="Om Sagar Park" />
+                        </div>
+                        <div class="featured-card-overlay">
+                            <span class="featured-tag">Featured</span>
+                            <h3>Om Sagar Park</h3>
+                            <p class="mb-1" style="color:rgba(255,255,255,0.7); font-size:0.9rem;">Premium 1 &amp; 2 BHK Residences</p>
+                            <p class="loc"><i class="bi bi-geo-alt"></i> Badlapur West</p>
+                            <a href="assets/Om Sagar Park.pdf" class="btn-accent" style="padding: 0.6rem 1.25rem; font-size: 0.8rem; text-align: center; display: flow;" target="_blank">
+                                View Project <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer id="contact">
+
+        <!-- CTA Banner -->
+        <div class="footer-cta">
+            <div class="container-main">
+                <div class="row align-items-center g-4">
+                    <div class="col-md-7">
+                        <h2>Ready to Find Your Perfect Space?</h2>
+                        <p class="mb-0" style="color:rgba(255,255,255,0.55); max-width:420px;">
+                            Speak with our team today and take the first step towards your dream home or workspace.
+                        </p>
+                    </div>
+                    <div class="col-md-5 text-md-end">
+                        <div class="d-flex flex-wrap gap-3 justify-content-md-end">
+                            <a href="tel:+917756005500" class="btn-accent">
+                                <i class="bi bi-telephone"></i> Call Now
+                            </a>
+                            <a href="mailto:info@townicon.com" class="btn-outline-white">
+                                <i class="bi bi-envelope"></i> Email Us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Footer -->
+        <div class="footer-main">
+            <div class="container-main">
+                <div class="row g-4 g-lg-5 justify-content-between align-items-start">
+
+                    <!-- Brand + Logo -->
+                    <div class="col-sm-6 col-lg-3">
+                        <a href="townicon.html" class="d-inline-block mb-3">
+                            <img src="assets//Twon Icon Logo.png" alt="Town Icon" class="logo-img" />
+                        </a>
+                        <div class="social-links">
+                            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Residential -->
+                    <div class="col-6 col-lg-2 footer-col">
+                        <h5>Residential</h5>
+                        <ul>
+                            <li><a href="index.html">Om Sagar Park</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="col-sm-6 col-lg-4 footer-col">
+                        <h5>Contact</h5>
+                        <div class="contact-item">
+                            <i class="bi bi-telephone"></i>
+                            <div>
+                                <!--<a href="tel:+917756005500" style="color:rgba(255,255,255,0.55);">+91 7756 00 5500</a><br>-->
+                                <a href="tel:+917447878164" style="color:rgba(255,255,255,0.55);">+91 744 7878 164</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="bi bi-envelope"></i>
+                            <a href="mailto:info@townicon.com" style="color:rgba(255,255,255,0.55);">info@townicon.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>Near Bharat College, Hendre pada, Badlapur West – 421 503</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="footer-bottom">
+            <div class="container-main d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+                <span>&copy; 2026 Town Icon. All Rights Reserved.</span>
+                <span>
+                    Designed &amp; Developed by
+                    <a href="https://www.twishaconsultancyservices.com/" target="_blank" rel="noopener"
+                       style="color:rgba(255,255,255,0.55); text-decoration:none;">
+                        Twisha Consultancy Services
+                    </a>
+                </span>
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+
+    <script>
+        /* ============================================================
+         TOWN ICON — Main JavaScript
+         ============================================================ */
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            /* ---- Sticky Header ---- */
+            const header = document.getElementById('mainHeader');
+            const onScroll = () => {
+                if (window.scrollY > 40) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            /* ---- Mobile Menu ---- */
+            const burger = document.getElementById('burgerBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileProjectsBtn = document.getElementById('mobileProjectsBtn');
+            const mobileSub = document.getElementById('mobileSub');
+
+            burger.addEventListener('click', () => {
+                burger.classList.toggle('active');
+                mobileMenu.classList.toggle('open');
+                document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+            });
+
+            // Close mobile menu on link click
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    burger.classList.remove('active');
+                    mobileMenu.classList.remove('open');
+                    document.body.style.overflow = '';
+                });
+            });
+
+            if (mobileProjectsBtn) {
+                mobileProjectsBtn.addEventListener('click', () => {
+                    mobileSub.classList.toggle('open');
+                });
+            }
+
+            /* ---- Hero Slider ---- */
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.hero-dot');
+            let current = 0;
+            let timer;
+
+            function goToSlide(index) {
+                slides[current].classList.remove('active');
+                dots[current].classList.remove('active');
+                current = index;
+                if (current >= slides.length) current = 0;
+                if (current < 0) current = slides.length - 1;
+                slides[current].classList.add('active');
+                dots[current].classList.add('active');
+            }
+
+            function nextSlide() {
+                goToSlide(current + 1);
+            }
+
+            function startAutoplay() {
+                timer = setInterval(nextSlide, 5500);
+            }
+
+            function stopAutoplay() {
+                clearInterval(timer);
+            }
+
+            dots.forEach((dot, i) => {
+                dot.addEventListener('click', () => {
+                    stopAutoplay();
+                    goToSlide(i);
+                    startAutoplay();
+                });
+            });
+
+            startAutoplay();
+
+            /* ---- Scroll Fade-Up Animation ---- */
+            const fadeEls = document.querySelectorAll('.fade-up');
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+            );
+            fadeEls.forEach((el) => observer.observe(el));
+
+            /* ---- Smooth scroll for anchor links ---- */
+            document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+                anchor.addEventListener('click', function (e) {
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        e.preventDefault();
+                        const offset = header.offsetHeight + 10;
+                        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                        window.scrollTo({ top, behavior: 'smooth' });
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+
+</html>
+
