@@ -17,6 +17,7 @@ hamburger.addEventListener('click', () => {
 });
 mobilePanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     mobilePanel.classList.remove('open');
+    hamburger.classList.remove('active');
 }));
 
 // ===== Scroll reveal =====
@@ -51,12 +52,21 @@ planTabs.forEach(tab => {
     });
 });
 
-// ===== Contact form (front-end demo submission) =====
+// ===== Contact form (sends the details through WhatsApp) =====
 const form = document.getElementById('enquiryForm');
 const formSuccess = document.getElementById('formSuccess');
 form.addEventListener('submit', (e) => {
     e.preventDefault();
+    const value = id => document.getElementById(id).value.trim();
+    const lines = [
+        'Hello, I am interested in Om Sagar Park.',
+        `Name: ${value('fname')}`,
+        `Phone: ${value('fphone')}`
+    ];
+    if (value('femail')) lines.push(`Email: ${value('femail')}`);
+    if (value('fmsg')) lines.push(`Message: ${value('fmsg')}`);
+    // the form is not reset, so the details stay if WhatsApp does not open
+    window.open(`https://wa.me/917447878164?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
     formSuccess.classList.add('show');
-    form.reset();
     setTimeout(() => formSuccess.classList.remove('show'), 6000);
 });

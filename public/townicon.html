@@ -864,30 +864,6 @@
                     color: var(--accent);
                 }
 
-        .social-links {
-            display: flex;
-            gap: 0.6rem;
-            margin-top: 1.25rem;
-        }
-
-            .social-links a {
-                width: 36px;
-                height: 36px;
-                border-radius: 50%;
-                background: rgba(255,255,255,0.1);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: rgba(255,255,255,0.55);
-                font-size: 0.9rem;
-                transition: all 0.3s;
-            }
-
-                .social-links a:hover {
-                    background: var(--accent);
-                    color: var(--primary);
-                }
-
         .footer-bottom {
             border-top: 1px solid rgba(255,255,255,0.1);
             padding: 1.25rem 0;
@@ -941,6 +917,13 @@
 
             #mainHeader.scrolled .logo-img {
                 height: 40px;
+            }
+        }
+
+        /* taller project card so the title is not clipped on phones */
+        @media (max-width: 767px) {
+            .featured-card-img {
+                aspect-ratio: 1/1;
             }
         }
 
@@ -1006,8 +989,8 @@
             <!--<a href="index.html">Upcoming Projects</a>-->
         </div>
         <a href="#contact">Contact</a>
-        <!-- <a href="tel:+917756005500" class="btn-accent mt-4 text-center d-block" style="text-align:center;">
-          <i class="bi bi-telephone"></i> 7756 00 5500
+        <!-- <a href="tel:+917447878164" class="btn-accent mt-4 text-center d-block" style="text-align:center;">
+          <i class="bi bi-telephone"></i> 744 7878 164
         </a> -->
     </div>
 
@@ -1212,10 +1195,10 @@
                     </div>
                     <div class="col-md-5 text-md-end">
                         <div class="d-flex flex-wrap gap-3 justify-content-md-end">
-                            <a href="tel:+917756005500" class="btn-accent">
+                            <a href="tel:+917447878164" class="btn-accent">
                                 <i class="bi bi-telephone"></i> Call Now
                             </a>
-                            <a href="mailto:info@townicon.com" class="btn-outline-white">
+                            <a href="mailto:info@townicon.org" class="btn-outline-white">
                                 <i class="bi bi-envelope"></i> Email Us
                             </a>
                         </div>
@@ -1234,12 +1217,6 @@
                         <a href="townicon.html" class="d-inline-block mb-3">
                             <img src="assets/Twon Icon Logo.png" alt="Town Icon" class="logo-img" />
                         </a>
-                        <div class="social-links">
-                            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-                            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-                            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
-                        </div>
                     </div>
 
                     <!-- Residential -->
@@ -1256,13 +1233,13 @@
                         <div class="contact-item">
                             <i class="bi bi-telephone"></i>
                             <div>
-                                <!--<a href="tel:+917756005500" style="color:rgba(255,255,255,0.55);">+91 7756 00 5500</a><br>-->
+                                <!--<a href="tel:+917447878164" style="color:rgba(255,255,255,0.55);">+91 744 7878 164</a><br>-->
                                 <a href="tel:+917447878164" style="color:rgba(255,255,255,0.55);">+91 744 7878 164</a>
                             </div>
                         </div>
                         <div class="contact-item">
                             <i class="bi bi-envelope"></i>
-                            <a href="mailto:info@townicon.com" style="color:rgba(255,255,255,0.55);">info@townicon.com</a>
+                            <a href="mailto:info@townicon.org" style="color:rgba(255,255,255,0.55);">info@townicon.org</a>
                         </div>
                         <div class="contact-item">
                             <i class="bi bi-geo-alt"></i>
