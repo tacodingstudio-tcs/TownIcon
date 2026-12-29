@@ -892,7 +892,7 @@
             color: var(--ivory);
         }
 
-            .dim-card h4 {
+            .dim-card h3 {
                 color: var(--gold-300,var(--gold-400));
                 font-family: 'Fraunces',serif;
                 font-size: 1.05rem;
@@ -1268,6 +1268,10 @@
             color: var(--ivory);
         }
 
+        .footer-brand .brand-text .sub {
+            color: var(--gold-500);
+        }
+
         .footer-brand p {
             margin-top: 16px;
             font-size: .88rem;
@@ -1276,7 +1280,7 @@
             max-width: 340px;
         }
 
-        .footer-col h4 {
+        .footer-col h3 {
             font-family: 'Space Grotesk',monospace;
             font-size: .72rem;
             letter-spacing: .14em;
@@ -1305,13 +1309,13 @@
             gap: 14px;
             padding-top: 26px;
             font-size: .78rem;
-            color: rgba(251,247,238,.45);
+            color: rgba(251,247,238,.6);
         }
 
         .footer-disclaimer {
             font-size: .76rem;
             line-height: 1.7;
-            color: rgba(251,247,238,.4);
+            color: rgba(251,247,238,.6);
             margin-top: 26px;
             max-width: 900px;
         }
@@ -1911,7 +1915,7 @@
                     <span class="label">Sample Room Dimensions — As Per Sanctioned Plan</span>
                     <div class="dims-grid">
                         <div class="dim-card">
-                            <h4>Flat No. 106 Pattern</h4>
+                            <h3>Flat No. 106 Pattern</h3>
                             <ul>
                                 <li>Living Room <b>9'0" × 15'0"</b></li>
                                 <li>Bedroom <b>10'0" × 10'0"</b></li>
@@ -1920,7 +1924,7 @@
                             </ul>
                         </div>
                         <div class="dim-card">
-                            <h4>Flat No. 104 / 204 Pattern</h4>
+                            <h3>Flat No. 104 / 204 Pattern</h3>
                             <ul>
                                 <li>Living Room <b>12'0" × 9'0"</b></li>
                                 <li>Bedroom <b>10'0" × 9'0"</b></li>
@@ -1929,7 +1933,7 @@
                             </ul>
                         </div>
                         <div class="dim-card">
-                            <h4>Flat No. 101 / 201 Pattern</h4>
+                            <h3>Flat No. 101 / 201 Pattern</h3>
                             <ul>
                                 <li>Living Room <b>12'6" × 13'3"</b></li>
                                 <li>Bedroom <b>8'3" × 10'0"</b></li>
@@ -2133,14 +2137,14 @@
                     <p>Where Luxury Meets Quality, Value Meets Location — near Bharat College, Badlapur West.</p>
                 </div>
                 <div class="footer-col">
-                    <h4>Explore</h4>
+                    <h3>Explore</h3>
                     <a href="#highlights">Project Highlights</a>
                     <a href="#amenities">Amenities</a>
                     <a href="#floorplans">Floor Plans</a>
                     <a href="#location">Location</a>
                 </div>
                 <div class="footer-col">
-                    <h4>Contact</h4>
+                    <h3>Contact</h3>
                     <!--<a href="tel:+917756005500">+91 7756 00 5500</a>-->
                     <a href="tel:+917447878164">+91 744 7878 164</a>
                     <p>Architect: Raj &amp; Associates</p>
@@ -2176,70 +2180,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
     </button>
 
-    <script>
-        // ===== Nav scroll state =====
-        const nav = document.getElementById('nav');
-        const backTop = document.getElementById('backTop');
-        window.addEventListener('scroll', () => {
-            const y = window.scrollY;
-            nav.classList.toggle('scrolled', y > 40);
-            backTop.classList.toggle('show', y > 600);
-        }, { passive: true });
-        backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-        // ===== Mobile menu =====
-        const hamburger = document.getElementById('hamburger');
-        const mobilePanel = document.getElementById('mobilePanel');
-        hamburger.addEventListener('click', () => {
-            mobilePanel.classList.toggle('open');
-            hamburger.classList.toggle('active');
-        });
-        mobilePanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-            mobilePanel.classList.remove('open');
-        }));
-
-        // ===== Scroll reveal =====
-        const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('in-view');
-                    io.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-        revealEls.forEach(el => io.observe(el));
-
-        // ===== Floor plan tabs =====
-        const planTabs = document.querySelectorAll('.plan-tab');
-        const planImage = document.getElementById('planImage');
-        const planName = document.getElementById('planName');
-        const planNote = document.getElementById('planNote');
-        planTabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                if (tab.classList.contains('active')) return;
-                planTabs.forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-                planImage.classList.add('fading');
-                setTimeout(() => {
-                    planImage.src = tab.dataset.img;
-                    planName.textContent = tab.dataset.name;
-                    planNote.innerHTML = tab.dataset.note;
-                    planImage.classList.remove('fading');
-                }, 220);
-            });
-        });
-
-        // ===== Contact form (front-end demo submission) =====
-        const form = document.getElementById('enquiryForm');
-        const formSuccess = document.getElementById('formSuccess');
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            formSuccess.classList.add('show');
-            form.reset();
-            setTimeout(() => formSuccess.classList.remove('show'), 6000);
-        });
-    </script>
+    <script src="assets/js/om-sagar-park.js"></script>
 
 </body>
 </html>
